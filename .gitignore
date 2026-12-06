@@ -1,0 +1,14 @@
+.DS_Store
+._*
+__pycache__/
+*.pyc
+.venv/
+.env
+*.safetensors
+*.pt
+*.bin
+*.gguf
+*.npz
+*.parquet
+model-cache/
+runs/

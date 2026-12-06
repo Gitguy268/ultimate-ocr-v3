@@ -1,0 +1,29 @@
+Xiaomi-OCR-0-Mirage (MLX / GGUF / BF16 packaging of Xiaomi-OCR-0 and the Mirage sidecar script)
+Released under the Apache License 2.0 (see LICENSE).
+
+This work contains or is derived from:
+
+* Xiaomi-OCR-0 — https://huggingface.co/xiaomi-research/Xiaomi-OCR-0
+  (revision bbd8cf8), Apache License 2.0. The model weights in these repositories
+  are Xiaomi-OCR-0's weights, unchanged (BF16 repo) or re-quantized (MLX, GGUF).
+  Xiaomi-OCR-0 is itself built on Qwen3.5-0.8B (Apache License 2.0).
+
+* Mirage — https://huggingface.co/Cactus-Compute/mirage, Apache License 2.0.
+  Mirage weights are NOT included; mirage_ocr.py downloads them from that repository.
+  It runs through the cactus-compute Python package (Apache License 2.0), which sends
+  anonymous usage counts unless CACTUS_TELEMETRY=0 (mirage_ocr.py sets this).
+
+Data used for calibration and evaluation (not redistributed here):
+* CORD v2 (naver-clova-ix/cord-v2) — CC BY 4.0. Train split for calibration, test split for eval.
+* DocVQA (train images, calibration only), TextVQA (train images, calibration only),
+  OCRBench (eval only) and OmniDocBench (eval only) — used under their own terms;
+  no images, questions or answers from them are included in these repositories.
+
+Tools: MLX and mlx-vlm (MIT), llama.cpp (MIT), Hugging Face transformers (Apache 2.0).
+
+Ultimate-ocr-v3 additions:
+* Ultimate-OCR-v2 — https://huggingface.co/Lucasgitguy-co/Ultimate-OCR-v2 (revision 9b95402), Apache License 2.0.
+  Its weights are the starting point; they are Xiaomi-OCR-0 fine-tuned on FUNSD.
+* PaddleOCR-VL-1.8 — https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8 (revision ca6cbfe), Apache License 2.0.
+  Used as the labelling teacher only; none of its weights are included.
+* FUNSD (nielsr/funsd) — Jaume, Ekenel and Thiran (2019), used for training and evaluation, not redistributed.
